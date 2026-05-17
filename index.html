@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>爱心小游戏</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#12052b;overflow:hidden;touch-action:manipulation}
+.top{position:fixed;top:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:32px;font-weight:bold}
+.heart{position:absolute;font-size:30px;color:#ff3366;pointer-events:none;animation:rise 1.5s ease-out forwards}
+@keyframes rise{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-120px) scale(.3)}}
+.video-box{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:999;padding:20px}
+video{max-width:100%;max-height:80vh}
+.close{position:absolute;top:30px;right:30px;color:#fff;font-size:40px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top">爱心数量：<span id="num">0</span></div>
+<div class="video-box" id="videoBox">
+<div class="close" onclick="closeVideo()">×</div>
+<video id="myVideo" controls autoplay playsinline muted></video>
+</div>
+
+<script>
+let score = 0;
+const num = document.getElementById('num');
+const vBox = document.getElementById('videoBox');
+const myV = document.getElementById('myVideo');
+
+// 三个完整视频链接
+const v10 = "v10.mp4";
+const v30 = "v30.mp4";
+const v50 = "v50.mp4";
+
+document.body.addEventListener('click',e=>{
+    score++;
+    num.innerText = score;
+
+    // 生成漂浮爱心
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerText = '❤️';
+    h.style.left = e.clientX+'px';
+    h.style.top = e.clientY+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1500);
+
+    // 触发对应关卡视频
+    if(score===10) openV(v10);
+    if(score===30) openV(v30);
+    if(score===50) openV(v50);
+});
+
+function openV(src){
+    myV.src = src;
+    vBox.style.display = 'flex';
+}
+
+function closeVideo(){
+    myV.pause();
+    vBox.style.display = 'none';
+    myV.src = "";
+}
+</script>
+</body>
+</html>
